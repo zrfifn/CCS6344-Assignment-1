@@ -1,0 +1,72 @@
+﻿@page
+@model SubjectRegistrationSystem.Pages.Student.SubjectsModel
+@{
+    ViewData["Title"] = "Register Subject";
+}
+
+<h2>Register Subject</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Message"]
+    </div>
+}
+
+@if (Model.Subjects.Count == 0)
+{
+    <div class="alert alert-warning">
+        You have already registered all available subjects.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Credit</th>
+                <th>Available Seats</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Subjects)
+            {
+                <tr>
+                    <td>@s.SubjectCode</td>
+                    <td>@s.SubjectName</td>
+                    <td>@s.Credit</td>
+                    <td>
+                        @if (s.AvailableSeats == 0)
+                        {
+                            <span class="text-danger">Full</span>
+                        }
+                        else
+                        {
+                            @s.AvailableSeats
+                        }
+                    </td>
+                    <td>
+                        @if (s.AvailableSeats > 0)
+                        {
+                            <form method="post">
+                                <input type="hidden" name="subjectId" value="@s.SubjectID" />
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    Register
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary btn-sm" disabled>
+                                Full
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

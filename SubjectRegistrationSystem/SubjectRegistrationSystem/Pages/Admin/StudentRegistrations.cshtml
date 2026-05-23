@@ -1,0 +1,40 @@
+﻿@page
+@model SubjectRegistrationSystem.Pages.Admin.StudentRegistrationsModel
+@{
+    ViewData["Title"] = "Student Registrations";
+}
+
+<h2>Student Registrations</h2>
+
+@if (Model.Records.Count == 0)
+{
+    <p>No registrations found.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Matric No</th>
+                <th>Phone</th>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Registration Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Records)
+            {
+                <tr>
+                    <td>@r.FullName</td>
+                    <td>@r.MatricNo</td>
+                    <td>@r.PhoneNumber</td>
+                    <td>@r.SubjectCode</td>
+                    <td>@r.SubjectName</td>
+                    <td>@r.RegistrationDate.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

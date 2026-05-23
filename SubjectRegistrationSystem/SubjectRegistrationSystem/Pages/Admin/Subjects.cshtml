@@ -1,0 +1,96 @@
+﻿@page
+@model SubjectRegistrationSystem.Pages.Admin.SubjectsModel
+@{
+    ViewData["Title"] = "Manage Subjects";
+}
+
+<h2>Manage Subjects</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (Model.IsEditMode)
+{
+    <h4>Edit Subject</h4>
+
+    <form method="post" asp-page-handler="Update">
+        <input type="hidden" asp-for="EditSubject.SubjectID" />
+
+        <div class="mb-2">
+            <input asp-for="EditSubject.SubjectCode" class="form-control" placeholder="Subject Code" required />
+        </div>
+
+        <div class="mb-2">
+            <input asp-for="EditSubject.SubjectName" class="form-control" placeholder="Subject Name" required />
+        </div>
+
+        <div class="mb-2">
+            <input asp-for="EditSubject.Credit" type="number" class="form-control" required />
+        </div>
+
+        <div class="mb-2">
+            <input asp-for="EditSubject.AvailableSeats" type="number" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a asp-page="/Admin/Subjects" class="btn btn-secondary">Cancel</a>
+    </form>
+}
+else
+{
+    <h4>Add New Subject</h4>
+
+    <form method="post" asp-page-handler="Add">
+        <div class="mb-2">
+            <input asp-for="NewSubject.SubjectCode" class="form-control" placeholder="Subject Code" required />
+        </div>
+        <div class="mb-2">
+            <input asp-for="NewSubject.SubjectName" class="form-control" placeholder="Subject Name" required />
+        </div>
+        <div class="mb-2">
+            <input asp-for="NewSubject.Credit" type="number" class="form-control" required />
+        </div>
+        <div class="mb-2">
+            <input asp-for="NewSubject.AvailableSeats" type="number" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Add Subject</button>
+    </form>
+}
+
+<hr />
+
+<h4>Existing Subjects</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Credit</th>
+            <th>Seats</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Subjects)
+        {
+            <tr>
+                <td>@s.SubjectCode</td>
+                <td>@s.SubjectName</td>
+                <td>@s.Credit</td>
+                <td>@s.AvailableSeats</td>
+                <td>
+                    <a asp-page="/Admin/Subjects" asp-route-editId="@s.SubjectID"
+                       class="btn btn-warning btn-sm">Edit</a>
+
+                    <form method="post" asp-page-handler="Delete" style="display:inline;">
+                        <input type="hidden" name="subjectId" value="@s.SubjectID" />
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

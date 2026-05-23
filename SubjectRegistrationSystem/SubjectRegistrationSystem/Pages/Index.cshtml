@@ -1,0 +1,99 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var role = HttpContext.Session.GetString("Role");
+    var userId = HttpContext.Session.GetInt32("UserID");
+}
+
+<div class="container mt-4">
+
+    @if (role == null)
+    {
+        <h2 class="mb-3">Welcome</h2>
+
+        <p class="lead">
+            Welcome to the Subject Registration System.
+            Please log in to continue.
+        </p>
+
+        <a asp-page="/Login" class="btn btn-primary">
+            Login
+        </a>
+    }
+    else
+    {
+        <h2 class="mb-3">Dashboard</h2>
+
+        <div class="alert alert-info">
+            Logged in as <strong>@HttpContext.Session.GetString("Role")</strong>
+        </div>
+
+        @if (HttpContext.Session.GetString("Role") == "Admin")
+        {
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Manage Subjects</h5>
+                            <p class="card-text">
+                                Add, edit or remove subjects and control available seats.
+                            </p>
+                            <a asp-page="/Admin/Subjects" class="btn btn-primary">
+                                Go to Subjects
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Student Registrations</h5>
+                            <p class="card-text">
+                                View all registered subjects.
+                            </p>
+                            <a asp-page="/Admin/StudentRegistrations" class="btn btn-secondary">
+                                View Registrations
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (role == "Student")
+        {
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Register Subjects</h5>
+                            <p class="card-text">
+                                View available subjects and register.
+                            </p>
+                            <a asp-page="/Student/Subjects" class="btn btn-primary">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">My Subjects</h5>
+                            <p class="card-text">
+                                View or drop your registered subjects.
+                            </p>
+                            <a asp-page="/Student/MySubjects" class="btn btn-secondary">
+                                View My Subjects
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

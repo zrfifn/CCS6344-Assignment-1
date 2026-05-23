@@ -1,0 +1,54 @@
+﻿@page
+@model SubjectRegistrationSystem.Pages.Student.MySubjectsModel
+@{
+    ViewData["Title"] = "My Subjects";
+}
+
+<h2>My Registered Subjects</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+@if (Model.Subjects.Count == 0)
+{
+    <div class="alert alert-warning">
+        You have not registered any subjects.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Credit</th>
+                <th>Registered On</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Subjects)
+            {
+                <tr>
+                    <td>@s.SubjectCode</td>
+                    <td>@s.SubjectName</td>
+                    <td>@s.Credit</td>
+                    <td>@s.RegistrationDate</td>
+                    <td>
+                        <form method="post" asp-page-handler="Drop">
+                            <input type="hidden" name="subjectId" value="@s.SubjectID" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Drop
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
